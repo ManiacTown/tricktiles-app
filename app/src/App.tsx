@@ -5,6 +5,7 @@ import { DailyChallenge } from './components/DailyChallenge';
 import { Profile } from './components/Profile';
 import { Badges } from './components/Badges';
 import { Leaderboard } from './components/Leaderboard';
+import { Footer } from './components/Footer';
 
 type Mode = 'daily' | 'practice' | 'profile' | 'badges' | 'leaderboard';
 
@@ -61,6 +62,16 @@ function App() {
       ],
       { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
     );
+  }, [mode]);
+
+  // Only the Daily/Practice tabs need to fit the viewport with no page
+  // scroll (the board/rack/controls layout) — Profile/Badges/Leaderboard
+  // keep normal scrolling. This class is the single on/off switch the CSS
+  // height-capping rules key off of, toggled before paint so there's no
+  // flash of the wrong layout when switching tabs.
+  useLayoutEffect(() => {
+    const isGameTab = mode === 'daily' || mode === 'practice';
+    document.body.classList.toggle('game-tab-active', isGameTab);
   }, [mode]);
 
   return (
@@ -134,6 +145,8 @@ function App() {
       >
         <Leaderboard />
       </div>
+
+      <Footer />
     </>
   );
 }
